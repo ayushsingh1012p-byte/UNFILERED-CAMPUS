@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.auth-box{
+    max-width:420px;
+    margin:60px auto;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 40px rgba(0,0,0,.5);
+    animation:pop .6s ease;
+}
+
+@keyframes pop{
+    from{opacity:0;transform:scale(.8)}
+    to{opacity:1;transform:scale(1)}
+}
+
+.auth-box h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.auth-box p{
+    text-align:center;
+    font-size:13px;
+    opacity:.8;
+    margin-bottom:25px;
+}
+
+.auth-box input{
+    background:rgba(0,0,0,.4);
+    color:white;
+    border:none;
+}
+
+.auth-box label{
+    font-size:14px;
+}
+
+.auth-box button{
+    width:100%;
+    margin-top:10px;
+}
+
+.note{
+    text-align:center;
+    font-size:12px;
+    opacity:.7;
+    margin-top:15px;
+}
+</style>
+
+<div class="auth-box">
+    <h2>🕵️ Create Anonymous Account</h2>
+    <p>No real identity • Stay hidden • Stay free</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn">Register</button>
+    </form>
+
+    <div class="note">
+        Your identity will always stay hidden.
+    </div>
+</div>
+
+<a href="/login/">login</a>
+    
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.auth-box{
+    max-width:420px;
+    margin:60px auto;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 40px rgba(0,0,0,.5);
+    animation:pop .6s ease;
+}
+@keyframes pop{
+    from{opacity:0;transform:scale(.8)}
+    to{opacity:1;transform:scale(1)}
+}
+.auth-box h2{text-align:center;margin-bottom:15px;}
+.auth-box input{
+    background:rgba(0,0,0,.4);
+    color:white;
+    border:none;
+}
+.auth-box button{width:100%;}
+.error{color:#ff8c8c;text-align:center;margin-bottom:10px;}
+.note{text-align:center;font-size:13px;margin-top:15px;opacity:.8}
+</style>
+
+<div class="auth-box">
+    <h2>🔐 Anonymous Login</h2>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button class="btn">Login</button>
+    </form>
+
+    <div class="note">
+        New user? <a href="/register/">Create account</a>
+    </div>
+</div>
+
+{% endblock %}

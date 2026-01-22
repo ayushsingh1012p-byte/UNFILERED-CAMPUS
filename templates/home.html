@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="GET">
+<input type="text" name="search" placeholder="Search...">
+<select name="category">
+<option value="">All</option>
+<option value="doubt">Doubt</option>
+<option value="story">Story</option>
+<option value="confession">Confession</option>
+<option value="feedback">Feedback</option>
+</select>
+<button class="btn">Filter</button>
+</form>
+
+<br>
+
+{% for post in posts %}
+
+<div class="card">
+
+<span class="tag">{{ post.category|upper }}</span>
+
+<p>{{ post.content }}</p>
+
+{% if post.image %}
+<img src="{{ post.image.url }}" width="100%" style="border-radius:12px">
+{% endif %}
+
+<br>
+
+<b>{{ post.user.profile.anonymous_name }}</b>
+
+<br><br>
+
+<a href="/like/{{ post.id }}/" class="like">❤️ {{ post.total_likes }}</a>
+&nbsp;&nbsp;
+<a href="/post/{{ post.id }}/">💬 {{ post.comments.count }}</a>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}
